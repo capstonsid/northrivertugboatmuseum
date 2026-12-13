@@ -38,18 +38,14 @@ a:focus-visible, button:focus-visible {
   font-family: var(--display); font-weight: 700; font-size: 1.1rem;
   color: var(--paper); text-decoration: none;
 }
-.bar nav { display: flex; gap: 1.25rem; }
+.bar nav { display: flex; gap: 1.25rem; margin-left: auto; }
 .bar nav a { color: var(--paper); text-decoration: none; font-weight: 600; }
 .bar nav a:hover { color: #f3c6a0; }
 .bar nav a[aria-current="page"] { color: #d9c48f; }
 
-/* Front page title graphic */
-.title-art { background: #fff; padding: 1.75rem 1.25rem .75rem; }
-/* Sized so the banner and this picture both fit on the first screen */
-.title-art img {
-  display: block; width: auto; height: auto; margin: 0 auto;
-  max-width: 100%; max-height: max(16rem, calc(100vh - 20rem));
-}
+/* Front page photo: full width, edge to edge, natural aspect ratio */
+.title-art { margin-top: 20px; }
+.title-art img { display: block; width: 100%; height: auto; }
 
 /* Hero painted like a tug's hull, red boot-top stripe at the waterline */
 .hull {
@@ -70,7 +66,7 @@ a:focus-visible, button:focus-visible {
   font-size: clamp(1.9rem, 4.5vw, 3.2rem);
   line-height: 1;
   letter-spacing: .02em;
-  margin: 0 0 .75rem;
+  margin: 0;
   color: #fbfbf7;
 }
 .hull h1 span { display: block; }
