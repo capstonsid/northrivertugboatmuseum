@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible {
 .title-art { background: #fcfafb; }
 .title-art img {
   display: block; margin: 0 auto; height: auto;
-  width: min(100%, calc((100vh - 5.25rem) * 796 / 597));
+  width: min(100%, calc((100vh - 5.25rem) * 796 / 528));
 }
 
 /* Hero painted like a tug's hull, red boot-top stripe at the waterline */
