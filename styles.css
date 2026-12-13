@@ -43,9 +43,21 @@ a:focus-visible, button:focus-visible {
 .bar nav a:hover { color: #f3c6a0; }
 .bar nav a[aria-current="page"] { color: #d9c48f; }
 
-/* Front page photo: full width, edge to edge, natural aspect ratio */
-.title-art { margin-top: 20px; }
-.title-art img { display: block; width: 100%; height: auto; }
+/* Front page: title and tagline share the top bar, red stripe beneath */
+.bar.front { border-bottom: 8px solid var(--signal); }
+.bar.front .home { font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.15; }
+.bar.front .tag {
+  display: block; font-size: .55em; font-weight: 500;
+  letter-spacing: .06em; color: #d9c48f;
+}
+
+/* Front page photo: edge to edge, natural aspect ratio, sized to fit the
+   screen under the top bar; the side fill matches the photo's white edges */
+.title-art { background: #fcfafb; }
+.title-art img {
+  display: block; margin: 0 auto; height: auto;
+  width: min(100%, calc((100vh - 5.25rem) * 796 / 528));
+}
 
 /* Hero painted like a tug's hull, red boot-top stripe at the waterline */
 .hull {
