@@ -44,14 +44,18 @@ a:focus-visible, button:focus-visible {
 .bar nav a[aria-current="page"] { color: #d9c48f; }
 
 /* Front page title graphic */
-.title-art { background: #fff; padding: 1.5rem 1.25rem; }
-.title-art img { display: block; width: 100%; max-width: 50rem; height: auto; margin: 0 auto; }
+.title-art { background: #fff; padding: 1.75rem 1.25rem .75rem; }
+/* Sized so the banner and this picture both fit on the first screen */
+.title-art img {
+  display: block; width: auto; height: auto; margin: 0 auto;
+  max-width: 100%; max-height: max(16rem, calc(100vh - 20rem));
+}
 
 /* Hero painted like a tug's hull, red boot-top stripe at the waterline */
 .hull {
   background: var(--hull);
   color: var(--paper);
-  padding: 4.5rem 0 3.5rem;
+  padding: 1.75rem 0 1.5rem;
   position: relative;
 }
 .hull::after {
@@ -63,19 +67,22 @@ a:focus-visible, button:focus-visible {
 .hull h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 5.6rem);
-  line-height: .95;
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  line-height: 1;
   letter-spacing: .02em;
-  margin: 0 0 1.5rem;
+  margin: 0 0 .75rem;
   color: #fbfbf7;
 }
 .hull h1 span { display: block; }
+.hull:not(.short) h1 span:not(.port) { display: inline; }
 .hull h1 .port {
-  font-size: .38em; letter-spacing: .06em; color: #d9c48f; margin-top: .9rem;
+  font-size: .45em; letter-spacing: .06em; color: #d9c48f; margin-top: .5rem;
 }
-.hull p { max-width: 36rem; margin: 0; font-size: 1.2rem; color: #d7dedc; }
+.hull p { max-width: 44rem; margin: 0; font-size: 1.05rem; color: #d7dedc; }
 .hull.short { padding: 3rem 0 2.5rem; }
 .hull.short h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
+.hull.short h1 .port { font-size: .38em; margin-top: .9rem; }
+.hull.short p { max-width: 36rem; font-size: 1.2rem; }
 
 section { padding: 4.5rem 0 1rem; }
 h2 {
