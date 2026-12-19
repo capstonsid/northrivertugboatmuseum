@@ -136,6 +136,21 @@ h2 {
   font-family: var(--display); font-weight: 500; font-size: 1.3rem;
   margin-top: .9rem;
 }
+.chapters {
+  list-style: none; margin: .9rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.chapters button {
+  font: 600 .95rem var(--body); color: var(--ink); cursor: pointer;
+  background: var(--paper); border: 1px solid var(--river-deep);
+  border-bottom: 3px solid var(--hull); padding: .45rem .8rem;
+}
+.chapters button span { color: var(--muted); font-weight: 400; margin-right: .4rem; }
+.chapters button:hover,
+.chapters button[aria-current] { background: var(--hull); color: var(--paper); border-color: var(--hull); border-bottom-color: var(--signal); }
+.chapters button:hover span,
+.chapters button[aria-current] span { color: var(--river-deep); }
+.chapters button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 
 /* Photo gallery */
 .gallery {

@@ -61,7 +61,7 @@
         <figure class="video">
           <div class="frame">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/FTfh-qKJsyE?rel=0"
+              src="https://www.youtube-nocookie.com/embed/FTfh-qKJsyE?rel=0&amp;enablejsapi=1"
               title="Pennsylvania Railroad Barge No.399 Restoration"
               loading="lazy"
               allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -69,6 +69,14 @@
               allowfullscreen></iframe>
           </div>
           <figcaption>Pennsylvania Railroad Barge No.399 Restoration</figcaption>
+          <ol class="chapters" aria-label="Chapters">
+            <li><button type="button" data-t="0"><span>0:00</span>Barge 399 Raised</button></li>
+            <li><button type="button" data-t="281"><span>4:41</span>Roof</button></li>
+            <li><button type="button" data-t="450"><span>7:30</span>Deck</button></li>
+            <li><button type="button" data-t="668"><span>11:08</span>CapCab</button></li>
+            <li><button type="button" data-t="834"><span>13:54</span>Walls</button></li>
+            <li><button type="button" data-t="1034"><span>17:14</span>Shop</button></li>
+          </ol>
         </figure>
       </div>
       <p class="placeholder">Restoration videos for this vessel are coming soon.</p>
@@ -91,6 +99,7 @@
   <div class="wrap">&copy; <span id="year">2026</span> North River Tugboat Museum</div>
 </footer>
 
+<script src="../chapters.js"></script>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
