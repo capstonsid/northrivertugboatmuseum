@@ -1,5 +1,5 @@
 :root {
-  --hull: #1c2226;
+  --hull: #1c1edf;
   --hull-soft: #2b3338;
   --river: #dfe6e4;
   --river-deep: #c6d2cf;
@@ -38,16 +38,32 @@ a:focus-visible, button:focus-visible {
   font-family: var(--display); font-weight: 700; font-size: 1.1rem;
   color: var(--paper); text-decoration: none;
 }
-.bar nav { display: flex; gap: 1.25rem; }
+.bar nav { display: flex; gap: 1.25rem; margin-left: auto; }
 .bar nav a { color: var(--paper); text-decoration: none; font-weight: 600; }
 .bar nav a:hover { color: #f3c6a0; }
 .bar nav a[aria-current="page"] { color: #d9c48f; }
+
+/* Front page: title and tagline share the top bar, red stripe beneath */
+.bar.front { border-bottom: 8px solid var(--signal); }
+.bar.front .home { font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.15; }
+.bar.front .tag {
+  display: block; font-size: .55em; font-weight: 500;
+  letter-spacing: .06em; color: #d9c48f;
+}
+
+/* Front page photo: edge to edge, natural aspect ratio, sized to fit the
+   screen under the top bar; the side fill matches the photo's white edges */
+.title-art { background: #fcfafb; }
+.title-art img {
+  display: block; margin: 0 auto; height: auto;
+  width: min(100%, calc((100vh - 5.25rem) * 796 / 528));
+}
 
 /* Hero painted like a tug's hull, red boot-top stripe at the waterline */
 .hull {
   background: var(--hull);
   color: var(--paper);
-  padding: 4.5rem 0 3.5rem;
+  padding: 1.75rem 0 1.5rem;
   position: relative;
 }
 .hull::after {
@@ -59,19 +75,22 @@ a:focus-visible, button:focus-visible {
 .hull h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 5.6rem);
-  line-height: .95;
+  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  line-height: 1;
   letter-spacing: .02em;
-  margin: 0 0 1.5rem;
+  margin: 0;
   color: #fbfbf7;
 }
 .hull h1 span { display: block; }
+.hull:not(.short) h1 span:not(.port) { display: inline; }
 .hull h1 .port {
-  font-size: .38em; letter-spacing: .06em; color: #d9c48f; margin-top: .9rem;
+  font-size: .45em; letter-spacing: .06em; color: #d9c48f; margin-top: .5rem;
 }
-.hull p { max-width: 36rem; margin: 0; font-size: 1.2rem; color: #d7dedc; }
+.hull p { max-width: 44rem; margin: 0; font-size: 1.05rem; color: #d7dedc; }
 .hull.short { padding: 3rem 0 2.5rem; }
 .hull.short h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
+.hull.short h1 .port { font-size: .38em; margin-top: .9rem; }
+.hull.short p { max-width: 36rem; font-size: 1.2rem; }
 
 section { padding: 4.5rem 0 1rem; }
 h2 {
@@ -168,3 +187,46 @@ footer {
   margin-top: 5rem; background: var(--hull); color: #b9c3c0;
   padding: 2rem 0; font-size: .95rem;
 }
+
+/* Vessel pages */
+.specs {
+  display: grid; gap: 0; margin: 0; max-width: 44rem;
+  background: var(--paper); border-left: 6px solid var(--signal);
+}
+.specs div {
+  display: grid; grid-template-columns: 8rem 1fr; gap: 1rem;
+  padding: .7rem 1.25rem; border-bottom: 1px solid var(--river-deep);
+}
+.specs div:last-child { border-bottom: 0; }
+.specs dt { font-weight: 600; color: var(--muted); }
+.specs dd { margin: 0; }
+@media (max-width: 30rem) { .specs div { grid-template-columns: 1fr; gap: 0; } }
+.placeholder { color: var(--muted); font-style: italic; margin: 0; }
+.videos:not(:empty) + .placeholder, .gallery:not(:empty) + .placeholder { display: none; }
+.back { padding-top: 3rem; padding-bottom: 0; }
+.back a { font-weight: 600; }
+
+.vessel-list {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+.vessel-card {
+  display: flex; flex-direction: column; gap: .2rem;
+  background: var(--paper); color: var(--ink); text-decoration: none;
+  padding: 1.25rem 1.4rem; border-bottom: 4px solid var(--hull);
+}
+.vessel-card:hover { border-bottom-color: var(--signal); }
+.vessel-card .year { font: 600 .85rem var(--body); letter-spacing: .12em; color: var(--signal); }
+.vessel-card .name { font: 700 1.4rem/1.15 var(--display); }
+.vessel-card .meta { color: var(--muted); font-size: .95rem; }
+.vessel-card .thumb {
+  display: block; aspect-ratio: 3 / 2; margin: -1.25rem -1.4rem .9rem;
+  background: var(--hull-soft); overflow: hidden; position: relative;
+}
+.vessel-card .thumb:empty::after, .vessel-card .thumb:not(:has(img))::after {
+  content: "Photo coming soon"; position: absolute; inset: 0;
+  display: grid; place-items: center; color: #9aa6aa; font-size: .9rem; letter-spacing: .06em;
+}
+.vessel-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.vessel-card:hover .thumb img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .vessel-card .thumb img { transition: none; } }
